@@ -1,0 +1,267 @@
+{
+  "info": {
+    "name": "AgriMind - Autonomous Farming Intelligence System",
+    "description": "API collection for AgriMind agricultural AI system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": []
+            }
+          }
+        },
+        {
+          "name": "Vector Store Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vector-store-status",
+              "host": ["{{base_url}}"],
+              "path": ["vector-store-status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analysis",
+      "item": [
+        {
+          "name": "Full Farm Analysis - Wheat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"crop_type\": \"wheat\",\\n  \"location\": \"Punjab, India\",\\n  \"nitrogen\": 45.0,\\n  \"phosphorus\": 35.0,\\n  \"potassium\": 50.0,\\n  \"ph_level\": 7.2,\\n  \"soil_moisture\": 65.0,\\n  \"temperature\": 22.5,\\n  \"rainfall\": 2.5,\\n  \"humidity\": 72.0,\\n  \"wind_speed\": 5.0,\\n  \"symptoms\": [\"slight yellowing\"],\\n  \"field_stage\": \"vegetative\",\\n  \"affected_area\": 5.0,\\n  \"language\": \"en\"\\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/analyze",
+              "host": ["{{base_url}}"],
+              "path": ["analyze"]
+            }
+          }
+        },
+        {
+          "name": "Full Farm Analysis - Rice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"crop_type\": \"rice\",\\n  \"location\": \"Tamil Nadu, India\",\\n  \"nitrogen\": 50.0,\\n  \"phosphorus\": 40.0,\\n  \"potassium\": 50.0,\\n  \"ph_level\": 6.8,\\n  \"soil_moisture\": 75.0,\\n  \"temperature\": 28.5,\\n  \"rainfall\": 5.0,\\n  \"humidity\": 80.0,\\n  \"wind_speed\": 8.0,\\n  \"symptoms\": [\"brown spots on leaves\"],\\n  \"field_stage\": \"reproductive\",\\n  \"affected_area\": 15.0,\\n  \"language\": \"en\"\\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/analyze",
+              "host": ["{{base_url}}"],
+              "path": ["analyze"]
+            }
+          }
+        },
+        {
+          "name": "Full Farm Analysis - Cotton",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"crop_type\": \"cotton\",\\n  \"location\": \"Maharashtra, India\",\\n  \"nitrogen\": 60.0,\\n  \"phosphorus\": 35.0,\\n  \"potassium\": 45.0,\\n  \"ph_level\": 6.8,\\n  \"soil_moisture\": 60.0,\\n  \"temperature\": 30.0,\\n  \"rainfall\": 2.0,\\n  \"humidity\": 55.0,\\n  \"wind_speed\": 12.0,\\n  \"symptoms\": [\"leaf curling\", \"yellowing\"],\\n  \"field_stage\": \"flowering\",\\n  \"affected_area\": 20.0,\\n  \"language\": \"en\"\\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/analyze",
+              "host": ["{{base_url}}"],
+              "path": ["analyze"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Individual Agents",
+      "item": [
+        {
+          "name": "Soil Analysis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"crop_type\": \"rice\",\\n  \"nitrogen\": 40.0,\\n  \"phosphorus\": 28.0,\\n  \"potassium\": 35.0,\\n  \"ph_level\": 6.8,\\n  \"moisture\": 70.0,\\n  \"location\": \"Haryana, India\",\\n  \"language\": \"en\"\\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/soil-analysis",
+              "host": ["{{base_url}}"],
+              "path": ["soil-analysis"]
+            }
+          }
+        },
+        {
+          "name": "Weather Analysis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"location\": \"Maharashtra, India\",\\n  \"crop_type\": \"cotton\",\\n  \"current_temperature\": 28.5,\\n  \"rainfall\": 5.2,\\n  \"humidity\": 65.0,\\n  \"wind_speed\": 12.0,\\n  \"language\": \"en\"\\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/weather-analysis",
+              "host": ["{{base_url}}"],
+              "path": ["weather-analysis"]
+            }
+          }
+        },
+        {
+          "name": "Crop Health Analysis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"crop_type\": \"wheat\",\\n  \"symptoms\": [\\n    \"Leaf spots with yellow halo\",\\n    \"Premature leaf senescence\",\\n    \"Stunted growth\"\\n  ],\\n  \"field_stage\": \"flowering\",\\n  \"affected_area_percentage\": 25.0,\\n  \"language\": \"en\"\\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/crop-health",
+              "host": ["{{base_url}}"],
+              "path": ["crop-health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "RAG & Chat",
+      "item": [
+        {
+          "name": "Chat Query - English",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"query\": \"How do I treat rice blast disease?\",\\n  \"language\": \"en\"\\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/chat",
+              "host": ["{{base_url}}"],
+              "path": ["chat"]
+            }
+          }
+        },
+        {
+          "name": "Chat Query - Hindi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"query\": \"गेहूं में नाइट्रोजन की कमी के लक्षण क्या हैं?\",\\n  \"language\": \"hi\"\\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/chat",
+              "host": ["{{base_url}}"],
+              "path": ["chat"]
+            }
+          }
+        },
+        {
+          "name": "Knowledge Search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search-knowledge?query=nitrogen+deficiency&crop_type=rice&num_results=5",
+              "host": ["{{base_url}}"],
+              "path": ["search-knowledge"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "nitrogen deficiency"
+                },
+                {
+                  "key": "crop_type",
+                  "value": "rice"
+                },
+                {
+                  "key": "num_results",
+                  "value": 5
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}
+

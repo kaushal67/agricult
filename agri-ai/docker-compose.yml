@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  agrimind:
+    build: .
+    container_name: agrimind
+    ports:
+      - "8001:8001"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL=llama-3.1-8b-instant
+      - WEATHER_API_KEY=${WEATHER_API_KEY}
+      - DEBUG=False
+      - LOG_LEVEL=INFO
+      - API_HOST=0.0.0.0
+      - API_PORT=8001
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      - redis
+    networks:
+      - agrimind-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  redis:
+    image: redis:7-alpine
+    container_name: agrimind-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - agrimind-network
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+networks:
+  agrimind-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+
+# Usage:
+# docker-compose up -d
+# docker-compose logs -f agrimind
+# docker-compose down
